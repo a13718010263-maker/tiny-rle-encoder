@@ -1,1 +1,1 @@
-f=require('fs');i=f.readdirSync('/input')[0];t=f.readFileSync('/input/'+i,'utf8');t=t.slice(t.indexOf('\n')+1).replace(/(.)\1*/g,(m,c)=>m.length+c);f.mkdirSync('/output',{recursive:true});f.writeFileSync('/output/'+i.slice(0,-2)+'out',t)
+f=require('fs');p=process.env;I=p.MAKEFUN_INPUT_DIR||'/input';O=p.MAKEFUN_OUTPUT_DIR||'/output';i=f.readdirSync(I)[0];t=f.readFileSync(I+'/'+i,'utf8');t=t.slice(t.indexOf('\n')+1).replace(/(.)\1*/g,(m,c)=>m.length+c);f.mkdirSync(O,{recursive:true});f.writeFileSync(O+'/'+i.slice(0,-2)+'out',t)
